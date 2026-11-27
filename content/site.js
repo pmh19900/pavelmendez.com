@@ -55,6 +55,7 @@ window.SITE = {
     statement:  { en: "Statement", es: "Declaración", de: "Statement" },
     setup:      { en: "Technical setup", es: "Montaje técnico", de: "Technischer Aufbau" },
     video:      { en: "Video", es: "Video", de: "Video" },
+    skip:       { en: "Skip to content", es: "Ir al contenido", de: "Zum Inhalt springen" },
     play:       { en: "Play here", es: "Reproducir aquí", de: "Hier abspielen" },
     open:       { en: "Open", es: "Abrir", de: "Öffnen" },
     shown:      { en: "Shown at", es: "Exhibida en", de: "Gezeigt in" },

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Pavel Méndez Portfolio</title>
 <meta name="description" content="Pavel Méndez, media artist. Mixed reality, video installation and animation.">
 <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -11,13 +13,14 @@
 </head>
 <body>
 <div id="app"></div>
-<noscript><p style="padding:24px">Pavel Méndez, media artist. Contact: pavelmendez90@gmail.com</p></noscript>
+<noscript><p class="noscript">Pavel Méndez, media artist. Contact: pavelmendez90@gmail.com</p></noscript>
 
 <!-- Content: edit these three files to change what the site says -->
 <script src="content/site.js"></script>
 <script src="content/works.js"></script>
 <script src="content/cv.js"></script>
 <!-- Engine -->
+<script src="assets/image-sizes.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -54,8 +54,11 @@
 
   /* ---------- pieces ---------- */
   // An image at its own proportions; if the file is missing, a labelled box takes its place.
+  // eager = above the fold; "high" = the main image of the page (gets fetchpriority=high).
   function picture(src, alt, eager) {
-    var img = h("img", { src: src, alt: alt || "", loading: eager ? "eager" : "lazy", decoding: "async" });
+    var size = (window.IMAGE_SIZES || {})[src] || [];
+    var img = h("img", { src: src, alt: alt || "", width: size[0], height: size[1],
+      loading: eager ? null : "lazy", fetchpriority: eager === "high" ? "high" : null, decoding: "async" });
     img.addEventListener("error", function () {
       if (img.parentNode) img.parentNode.replaceChild(
         h("span", { class: "ph" }, ui("imageToAdd") + ": " + src), img);
@@ -86,7 +89,7 @@
         }
       }, ui("play")));
     }
-    line.appendChild(h("a", { href: v.url, target: "_blank", rel: "noopener" }, ui("open") + " ↗"));
+    line.appendChild(h("a", { href: v.url, target: "_blank", rel: "noopener noreferrer" }, ui("open") + " ↗"));
     row.appendChild(line);
     return row;
   }
@@ -126,7 +129,7 @@
           var el = document.getElementById("works-list");
           if (el) el.scrollIntoView({ block: "start" });
         }
-      }, picture(c.image, S.name, true)));
+      }, picture(c.image, S.name, "high")));
   }
 
   function pageWorks(withCover) {
@@ -151,7 +154,7 @@
     var statement = list(w.statement), setup = list(w.setup);
 
     return h("article", { class: "page page-work" },
-      w.cover ? h("div", { class: "lead" }, picture(w.cover, t(w.title), true)) : null,
+      w.cover ? h("div", { class: "lead" }, picture(w.cover, t(w.title), "high")) : null,
       h("div", { class: "split" },
         h("header", { class: "label label-work" },
           h("h1", { class: "label-title" }, t(w.title)),
@@ -175,7 +178,7 @@
         h("h2", { class: "split-head" }, ui("downloads")),
         h("ul", { class: "videos" }, downloads.map(function (d) {
           return h("li", { class: "video" }, h("div", { class: "video-line" },
-            h("a", { href: d.url, target: "_blank", rel: "noopener" }, t(d.label) + " ↓")));
+            h("a", { href: d.url, target: "_blank", rel: "noopener noreferrer" }, t(d.label) + " ↓")));
         }))) : null,
       credits.length ? h("div", { class: "split" },
         h("h2", { class: "split-head" }, ui("credits")), rows(credits)) : null,
@@ -218,7 +221,7 @@
           h("p", null, ui("writeTo")),
           h("p", { class: "contact-mail" }, h("a", { href: "mailto:" + S.email }, S.email)),
           (S.links || []).map(function (l) {
-            return h("p", null, h("a", { href: l.url, target: "_blank", rel: "noopener" }, l.label + " ↗"));
+            return h("p", null, h("a", { href: l.url, target: "_blank", rel: "noopener noreferrer" }, l.label + " ↗"));
           }))));
   }
 
@@ -286,7 +289,7 @@
     return h("footer", { class: "site-foot" },
       h("div", { class: "foot-col" },
         h("a", { href: "mailto:" + S.email }, S.email),
-        (S.links || []).map(function (l) { return h("a", { href: l.url, target: "_blank", rel: "noopener" }, l.label); })),
+        (S.links || []).map(function (l) { return h("a", { href: l.url, target: "_blank", rel: "noopener noreferrer" }, l.label); })),
       h("div", { class: "foot-col" },
         h("a", { href: "#imprint" }, ui("imprint")),
         h("a", { href: "#privacy" }, ui("privacy"))),
@@ -313,14 +316,20 @@
     root.setAttribute("lang", lang);
     document.title = title;
     app.textContent = "";
-    add(app, [header(route), h("main", { id: "main" }, page), footer()]);
+    var skip = h("a", { class: "skip-link", href: "#main",
+      onclick: function (e) { e.preventDefault(); document.getElementById("main").focus(); } }, ui("skip"));
+    add(app, [skip, header(route), h("main", { id: "main", tabindex: "-1" }, page), footer()]);
   }
 
   var lastRoute = location.hash;
   window.addEventListener("hashchange", function () {
     langOpen = false;
     render();
-    if (location.hash !== lastRoute) { lastRoute = location.hash; window.scrollTo(0, 0); }
+    if (location.hash !== lastRoute) {
+      lastRoute = location.hash; window.scrollTo(0, 0);
+      // Tell screen readers the page changed: move focus to the new content.
+      var m = document.getElementById("main"); if (m) m.focus({ preventScroll: true });
+    }
   });
   render();
 })();
