@@ -36,6 +36,8 @@
   --soft: #8e8e8e;
   --line: #2e2e2e;
 }
+/* Home page: a slightly deeper grey, softer against the black works list. */
+.on-home { --ground: #cdd1d3; --soft: #4a545d; }
 .on-light, .on-dark { background: var(--ground); color: var(--ink); }
 
 *, *::before, *::after { box-sizing: border-box; }

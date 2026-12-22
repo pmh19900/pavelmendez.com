@@ -325,6 +325,7 @@
       h("div", { class: "prose" }, h("p", null, ui("notFound")), h("p", null, h("a", { href: "#works" }, ui("works"))))));
 
     root.classList.toggle("on-dark", route === "works");
+    root.classList.toggle("on-home", route === "home");
     root.setAttribute("lang", lang);
     document.title = title;
     app.textContent = "";
