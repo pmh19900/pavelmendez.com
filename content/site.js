@@ -20,7 +20,7 @@ window.SITE = {
   // The chip carries the name, so the name in the top bar is hidden on the cover.
   // Set image to "" to start directly with the works.
   cover: {
-    image: "images/cover/chip-front-cut.webp",   // the object cut out, on a transparent background
+    image: "images/cover/chip-relit.webp",  // square image on pure black, the object in its middle half
     hideName: false                         // the name stays in the top bar for balance
   },
 

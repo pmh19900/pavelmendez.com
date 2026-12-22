@@ -15,8 +15,9 @@
      videos       { "label": ..., "url": ... }  YouTube links also get a play button
      images       one image:   { "src": "images/<id>/01.jpg", "caption": "..." }
                   a group:     { "set": [ "...a.jpg", "...b.jpg" ], "layout": "row" | "grid" | "stack", "caption": "..." }
-                  "blend": true shows a drawing on white as light lines on black
-                  "inset": true keeps the side margins, for cut-out images
+                  "blend": true lets a drawing on white take the page colour (use it with "ground": "light")
+                  "ground": "light" puts a light image on the light page; without it, the image sits on black
+     coverGround  "light" if the cover image is light
      shown        where the work was exhibited: [ "year", "text" ]
      downloads    { "label": "Dossier (PDF)", "url": "files/....pdf" }
      credits      [ "role", "names" ]
@@ -92,13 +93,14 @@ window.WORKS = [
     ],
     "images": [
       {
-        "src": "images/room-of-a-thousand-voices/01.jpg",
-        "caption": "Close-up of the desk area during Act 3 (Night / 2000s)."
+        "src": "images/room-of-a-thousand-voices/02.jpg",
+        "blend": true,
+        "ground": "light",
+        "caption": "Isometric comparison illustrating the 1:1 spatial alignment between the virtual environment (left) and the physical footprint (right)."
       },
       {
-        "src": "images/room-of-a-thousand-voices/02-cut.webp",
-        "inset": true,
-        "caption": "Isometric comparison illustrating the 1:1 spatial alignment between the virtual environment (left) and the physical footprint (right)."
+        "src": "images/room-of-a-thousand-voices/01.jpg",
+        "caption": "Close-up of the desk area during Act 3 (Night / 2000s)."
       },
       {
         "src": "images/room-of-a-thousand-voices/03.jpg",
@@ -248,11 +250,13 @@ window.WORKS = [
     "images": [
       {
         "src": "images/the-escapist/01.jpg",
+        "ground": "light",
         "caption": "Cuban Art Building of the National Museum of Fine Arts of Cuba."
       },
       {
-        "src": "images/the-escapist/02-dark.webp",
-        "inset": true,
+        "src": "images/the-escapist/02.jpg",
+        "blend": true,
+        "ground": "light",
         "caption": "Top views of the projection cones (left) and of the screen surface (right). National Museum of Fine Arts of Cuba. Havana, 2020."
       },
       {
@@ -408,6 +412,7 @@ window.WORKS = [
       ]
     },
     "cover": "images/palimpsest/00-cover.jpg",
+    "coverGround": "light",
     "description": {
       "en": [
         "On top of a book, a deep hole emerges, and its source is not specified. The tunnel extends in the unending excavation of the pages until layers of handwritten text sprout from its interior as if they were water."
@@ -457,6 +462,7 @@ window.WORKS = [
           "images/palimpsest/03d.jpg"
         ],
         "layout": "grid",
+        "ground": "light",
         "caption": "Video stills, 01′15″."
       },
       {
@@ -467,6 +473,7 @@ window.WORKS = [
           "images/palimpsest/04d.jpg"
         ],
         "layout": "grid",
+        "ground": "light",
         "caption": "Video stills, 01′15″."
       }
     ],
@@ -543,6 +550,7 @@ window.WORKS = [
       {
         "src": "images/beehive/01.jpg",
         "blend": true,
+        "ground": "light",
         "caption": "Real-time monitoring of users connected to the public hotspot at the park at Línea and L Street in Vedado, Havana."
       },
       {

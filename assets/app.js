@@ -103,8 +103,19 @@
     } else {
       body = picture(im.src, cap);
     }
-    return h("figure", { class: "plate" + (im.blend ? " plate-blend" : "") + (im.inset ? " plate-inset" : "") }, body,
+    return h("figure", { class: "plate" + (im.blend ? " plate-blend" : "") }, body,
       cap ? h("figcaption", null, cap) : null);
+  }
+
+  // Consecutive images with the same ground share one band: black, or the light page.
+  function bands(images) {
+    var out = [], last = null;
+    images.forEach(function (im) {
+      var ground = im.ground === "light" ? "light" : "dark";
+      if (!last || last.ground !== ground) { last = { ground: ground, items: [] }; out.push(last); }
+      last.items.push(plate(im));
+    });
+    return out.map(function (b) { return h("div", { class: "plates on-" + b.ground }, b.items); });
   }
 
   function rows(items, cls) {
@@ -154,7 +165,7 @@
     var statement = list(w.statement), setup = list(w.setup);
 
     return h("article", { class: "page page-work" },
-      w.cover ? h("div", { class: "lead" }, picture(w.cover, t(w.title), "high")) : null,
+      w.cover ? h("div", { class: "lead on-" + (w.coverGround === "light" ? "light" : "dark") }, picture(w.cover, t(w.title), "high")) : null,
       h("div", { class: "split" },
         h("header", { class: "label label-work" },
           h("h1", { class: "label-title" }, t(w.title)),
@@ -168,7 +179,7 @@
       videos.length ? h("div", { class: "split" },
         h("h2", { class: "split-head" }, ui("video")),
         h("ul", { class: "videos" }, videos.map(videoRow))) : null,
-      images.length ? h("div", { class: "plates" }, images.map(plate)) : null,
+      bands(images),
       setup.length ? h("div", { class: "split" },
         h("h2", { class: "split-head" }, ui("setup")),
         h("div", { class: "prose" }, paragraphs(w.setup))) : null,
@@ -313,6 +324,7 @@
     if (!page) page = h("div", { class: "page" }, h("div", { class: "split" }, h("span"),
       h("div", { class: "prose" }, h("p", null, ui("notFound")), h("p", null, h("a", { href: "#works" }, ui("works"))))));
 
+    root.classList.toggle("on-dark", route === "home" || route === "works");
     root.setAttribute("lang", lang);
     document.title = title;
     app.textContent = "";
