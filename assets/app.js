@@ -147,7 +147,7 @@
     return h("div", { class: "page page-works" },
       h("h1", { class: "sr-only" }, S.name + ", " + ui("works")),
       withCover ? cover() : null,
-      h("ol", { class: "works", id: "works-list" }, WORKS.map(function (w, i) {
+      h("ol", { class: "works on-dark", id: "works-list" }, WORKS.map(function (w, i) {
         return h("li", { class: "entry" },
           h("a", { class: "entry-link", href: "#work-" + w.id },
             h("span", { class: "entry-image" }, picture(w.cover, "", i === 0)),
@@ -324,7 +324,7 @@
     if (!page) page = h("div", { class: "page" }, h("div", { class: "split" }, h("span"),
       h("div", { class: "prose" }, h("p", null, ui("notFound")), h("p", null, h("a", { href: "#works" }, ui("works"))))));
 
-    root.classList.toggle("on-dark", route === "home" || route === "works");
+    root.classList.toggle("on-dark", route === "works");
     root.setAttribute("lang", lang);
     document.title = title;
     app.textContent = "";

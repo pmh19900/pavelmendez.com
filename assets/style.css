@@ -28,7 +28,7 @@
   --label: clamp(180px, 22vw, 320px);   /* width of the label column */
   --gap: clamp(72px, 11vw, 168px);      /* space between works */
 }
-/* Dark ground: the cover, the works list and the dark images of a work. */
+/* Dark ground: the works list and the dark images of a work. */
 .on-dark {
   color-scheme: dark;
   --ground: #000;
@@ -198,15 +198,15 @@ main:focus { outline: none; }
   padding: 0 var(--gutter) 6vh;
 }
 .cover-image { display: block; width: clamp(190px, 27vw, 400px); cursor: pointer; position: relative; left: -3.5vw; }
-/* The image is twice as wide as the chip: around it, a pool of light fades to black. */
-.cover { overflow-x: clip; }
-.cover-image { aspect-ratio: 900 / 927; }
-.cover-image img { position: absolute; left: -50%; top: -46.4%; width: 200%; max-width: none; pointer-events: none; mix-blend-mode: screen; }
+.cover-image img { width: 100%; mix-blend-mode: multiply; }
 @media (max-width: 720px) {
   .cover { padding-bottom: 9vh; }
   .cover-image { width: 62vw; left: 3vw; }
 }
 .page-works:has(.cover) { padding-top: 0; gap: 0; }
+/* under the light cover, the works sit on a black band */
+.cover + .works { padding: var(--gap) 0; }
+.cover:has(+ .works) { margin-bottom: 0; }
 .site-head.on-cover .site-name { visibility: hidden; }   /* the chip carries the name */
 
 /* ---------- footer ---------- */
