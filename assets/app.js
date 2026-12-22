@@ -103,7 +103,7 @@
     } else {
       body = picture(im.src, cap);
     }
-    return h("figure", { class: "plate" + (im.blend ? " plate-blend" : "") }, body,
+    return h("figure", { class: "plate" + (im.blend ? " plate-blend" : "") + (im.inset ? " plate-inset" : "") }, body,
       cap ? h("figcaption", null, cap) : null);
   }
 
