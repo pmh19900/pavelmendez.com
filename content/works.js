@@ -156,7 +156,8 @@ window.WORKS = [
       ["3D animation", "Nathan Schönewolf"],
       ["Interaction systems", "Peter Muthesius, Salvador Revelo, Christopher Theophanous"],
       ["Unreal Engine optimization", "Cristian Cuevas"],
-      ["Set & installation consultant", "Néstor Álvarez"]
+      ["Set & installation consultant", "Néstor Álvarez"],
+      ["Documentation", "Christo Ríos, Tom Delarge"]
     ]
   },
   {
